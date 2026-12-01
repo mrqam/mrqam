@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرقام — أنظمة لأعمالك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* VOICE: هادئ، عملي، سعودي — يكلّم صاحب نشاط مشغول
+   IDEA: فاتورة/تذكرة مرقّمة: كل نظام رقم في دفتر واحد
+   PICTURE: واجهات النظام نفسها (كاشير، بيجر، واتساب، بطاقة ولاء)
+   COLOUR+TYPE: كحلي مرقام للبنية، تركوازي للفعل، نعناعي للعروض — وتد للعناوين، بلكس عربي للنص
+   LAYOUT: هيدر ثابت، صفحات بالروابط، عمود واحد على الجوال */
+@font-face{font-family:Watad;src:url("fonts/watad.otf") format("opentype");font-display:swap}
+:root,:root[data-theme],:root[data-theme=dark]{color-scheme:light!important;
+--navy:#192640;--navy2:#0d1729;--teal:#17949a;--mint:#9addd8;
+--bg:#ffffff;--soft:#edf7f8;--sub:#f1f4f8;
+--surface:#ffffff;--ink:#101b2d;--muted:#4a5872;
+--line:#e2e7ee;--pri:#0e7c82;--onpri:#ffffff}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pri);text-decoration:none}
+h1,h2,h3{font-family:Watad,"IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0}
+.num{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,7vw,88px) 0}
+.dark{background:linear-gradient(180deg,#edf7f8,#ffffff);color:var(--ink)}.dark .mut{color:var(--muted)}.dark h1,.dark h2{color:var(--ink)}
+.softbg{background:var(--soft)}.subbg{background:var(--sub)}
+.mut{color:var(--muted)}
+.eyebrow{font-weight:700;font-size:14px;color:var(--pri);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--pri);color:var(--onpri)}.btn-p:hover{filter:brightness(1.08)}
+
+.btn-w{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1fa6ac;outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;color:var(--navy)}.logo svg{height:38px;width:auto}
+#nav{display:flex;gap:4px;align-items:center}
+#nav a{color:var(--ink);padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+#nav a:hover,#nav a[aria-current=page]{background:var(--soft);color:var(--pri)}
+.hact{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.hact .btn{min-height:42px;padding:0 16px;font-size:14px}
+#menuBtn{display:none;background:transparent;border:0;color:var(--navy);width:44px;height:44px;border-radius:8px;cursor:pointer}
+@media(max-width:900px){
+ #menuBtn{display:inline-flex;align-items:center;justify-content:center}
+ #nav{display:none;position:absolute;inset-inline:0;top:64px;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px -12px rgba(16,27,45,.2)}
+ #nav.open{display:flex}#nav a{padding:12px;font-size:17px}
+ .hact .login{display:none}}
+/* views */
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+.hero{padding:clamp(40px,7vw,80px) 0 0;text-align:center;overflow:hidden;background:linear-gradient(180deg,#edf7f8 0%,#ffffff 85%)!important}
+.hero .lead{font-size:18px;max-width:640px;margin:18px auto 0}
+.hero .btns{justify-content:center}
+.ticks{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--muted)}
+.ticks span::before{content:"✓";color:var(--pri);margin-inline-end:6px;font-weight:700}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);align-items:center}
+.split.rev>:first-child{order:2}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}.split.rev>:first-child{order:0}}
+.lead{font-size:17px;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{background:var(--sub);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.dark .chip{background:#fff}
+.softbg .chip{background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sys{gap:10px}}
+.sc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:6px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.sc:hover{border-color:var(--pri);box-shadow:0 10px 24px -14px rgba(14,124,130,.45)}
+.sc .ic{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center;margin-bottom:8px}
+.sc .ic svg{width:26px;height:26px}
+.sc h3{font-size:19px;white-space:nowrap}
+.sc small{color:var(--muted);font-size:14px;line-height:1.55}
+.sc .arr{position:absolute;top:22px;inset-inline-end:20px;color:var(--muted)}
+.sc:hover .arr{color:var(--pri)}
+.sc .new{position:absolute;top:20px;inset-inline-end:20px;background:var(--pri);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.sc .tg{font-size:13px;font-weight:700;color:var(--pri)}
+@media(max-width:420px){.sc{padding:16px 14px}.sc h3{font-size:16px}.sc small{font-size:13px}.sc .ic{width:42px;height:42px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+a.card:hover{border-color:var(--pri);transform:translateY(-2px);transition:.15s}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center}
+.card .ic svg{width:26px;height:26px}
+.card small{color:var(--muted);font-size:14px}
+.card .go{margin-top:auto;font-weight:700;color:var(--pri);font-size:14px}
+.badge{display:inline-block;background:var(--pri);color:var(--onpri);border-radius:999px;font-size:12px;font-weight:700;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center}
+@media(max-width:700px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aud div{padding:18px 8px;border-radius:12px;background:var(--soft);font-weight:700}
+/* mocks */
+.mock{background:var(--navy);border-radius:22px;padding:14px;box-shadow:0 24px 50px -24px rgba(16,27,45,.5)}
+.scr{background:#fff;color:#101b2d;border-radius:12px;padding:12px}
+.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{width:9px;height:9px;border-radius:50%;background:#e2e7ee}
+.dots i:first-child{background:#ef4444}.dots i:nth-child(2){background:#facc15}.dots i:nth-child(3){background:#10b981}
+.dash{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+.side{background:var(--navy);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#93a1ba}
+.side b{background:#233456;color:#e6ecf5;border-radius:6px;padding:5px 8px;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{border:1px solid #e2e7ee;border-radius:8px;padding:8px;font-size:11px;color:#4a5872}
+.kpi .num{display:block;color:#101b2d;font-size:clamp(13px,1.6vw,18px);font-weight:600;text-align:end}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:8px;border:1px solid #e2e7ee;border-radius:8px;padding:10px}
+.bars i{flex:1;background:#e6ebf1;border-radius:4px 4px 0 0}.bars i:last-child{background:var(--teal)}
+@media(max-width:520px){.dash{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.heroimg{display:block;width:min(100%,980px);height:auto;margin:36px auto 0}
+.d3{display:block;height:auto;margin:0 auto}.d3.ph{width:min(100%,340px)}.d3.tab{width:min(100%,460px)}
+.heromock{box-shadow:0 30px 60px -30px rgba(16,27,45,.45);max-width:900px;margin:44px auto 0;border-radius:18px 18px 0 0;padding-bottom:0}
+.heromock .scr{border-radius:10px 10px 0 0}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.items div{background:#f1f4f8;border-radius:8px;padding:8px;font-size:12px;font-weight:600}
+.items .num{display:block;color:#4a5872;font-weight:500}
+.tick{border-inline-start:1px solid #e2e7ee;padding-inline-start:10px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.row{display:flex;justify-content:space-between;gap:6px}
+.pay{margin-top:auto;background:#0e7c82;color:#fff;text-align:center;border-radius:8px;padding:8px;font-weight:700}
+@media(max-width:420px){.pos{grid-template-columns:minmax(0,1fr)}.tick{border:0;padding:0}}
+.phone{width:min(230px,100%);margin:0 auto;background:#101b2d;border-radius:32px;padding:10px}
+.phone .scr{border-radius:24px;padding:24px 14px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;min-height:300px;justify-content:center}
+.bell{width:62px;height:62px;border-radius:50%;background:#edf7f8;color:#0e7c82;display:grid;place-items:center}
+.chat{display:flex;flex-direction:column;gap:8px;font-size:14px;background:#111c2f;border-radius:12px;padding:14px;min-height:260px;justify-content:flex-end}
+.chat p{max-width:82%;padding:9px 13px;border-radius:12px;color:#e8eef7}
+.chat .in{align-self:flex-start;background:#1d2c47}.chat .out{align-self:flex-end;background:#0f3a40}
+.chat small{align-self:flex-end;color:#1fa6ac;font-size:12px}
+.lcard{max-width:340px;margin:0 auto;aspect-ratio:1.6;background:var(--teal);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -18px rgba(16,27,45,.5)}
+.stamps{display:flex;gap:7px}.stamps i{width:28px;height:28px;border-radius:50%;background:#fff}.stamps i.e{background:transparent;border:2px dashed #fff}
+.src{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.src div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:center}
+.src b{height:12px;background:#f1f4f8;border-radius:6px;display:block}.src b i{display:block;height:12px;border-radius:6px;background:var(--teal)}
+.mail{font-size:13px;display:flex;flex-direction:column;gap:8px}
+.mail .subj{font-weight:700;font-size:15px}.mail .cta{align-self:flex-start;background:#0e7c82;color:#fff;border-radius:8px;padding:6px 14px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.list div{display:flex;justify-content:space-between;gap:8px;border:1px solid #e2e7ee;border-radius:8px;padding:8px 10px}
+.pill{border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.ok{background:#e6f4ea;color:#127035}.wa{background:#fdf1de;color:#b45309}.inf{background:#e7effc;color:#1d5fd1}
+.note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* steps, pricing, faq, forms */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.steps li{background:var(--sub);border-radius:12px;padding:16px;font-weight:700;display:flex;gap:12px;align-items:center}
+.steps .num{background:var(--navy);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px}
+.toggle{display:inline-flex;background:var(--sub);border-radius:12px;padding:4px;gap:4px;margin-top:20px}
+.toggle button{border:0;background:transparent;color:var(--ink);min-height:42px;padding:0 18px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--surface);box-shadow:0 2px 8px rgba(16,27,45,.12)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.best{background:var(--navy);color:#e6ecf5;border-color:var(--navy)}.plan.best .mut{color:#a6b3c8}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin:6px 0}
+.plan .price .num{font-size:42px;font-weight:600}
+.plan .tag{position:absolute;top:-13px;inset-inline-start:24px;background:#1fa6ac;color:#04161a;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700}
+.plan .btn{margin-top:16px}
+.plan.best .btn-p{background:#1fa6ac;color:#04161a}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px;margin:28px auto 0}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--pri);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:16px}
+label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;border:1.5px solid #8592a7;border-radius:10px;padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:400}
+textarea{min-height:110px;resize:vertical}
+.req{color:#c62828}
+.err{color:#c62828;font-size:14px;font-weight:500;min-height:0}
+.status{border-radius:12px;padding:16px;background:var(--soft);display:none}
+.status.on{display:block}
+
+/* offer + footer */
+.offer{background:var(--mint);color:#101b2d;text-align:center}
+.offer .eyebrow{color:#0b6a6f}
+.offer .btn-p{background:var(--navy);color:#fff}
+footer{background:#f4f6f9;color:var(--muted);border-top:1px solid var(--line);padding:52px 0 22px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>:first-child{grid-column:1/-1}}
+footer h4{color:var(--ink);margin:0 0 10px;font-size:15px}
+footer nav{display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--muted)}footer a:hover{color:var(--pri)}
+.legal{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px}
+.wafab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:14px}.crumb a{color:var(--pri)}
+.related{margin-top:16px}
+.loginlist .card{flex-direction:row;align-items:center;gap:14px}
+.loginlist .card .go{margin:0 auto 0 0}
+
+/* ===== motion layer (inspired by cntxt) ===== */
+body{background:#f9fafa}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.hero{position:relative;background:#f9fafa!important;padding-top:clamp(56px,9vw,120px)!important;overflow:hidden}
+.hero h1{font-size:clamp(36px,6.4vw,72px);line-height:1.15;max-width:900px;margin:0 auto}
+.eyebrow{display:inline-block;background:#8be6de;color:#0d1f33;border-radius:6px;padding:4px 12px;font-size:15px;margin-bottom:18px}
+.orb{position:absolute;left:50%;top:calc(100% - min(30vw,300px));width:0;height:0;pointer-events:none;z-index:0}
+.orb span{position:absolute;left:0;top:0;border-radius:50%;translate:-50% -50%;animation:orbspin 12s linear infinite}
+.orb .o1{width:min(80vw,640px);height:min(80vw,640px);opacity:.55;filter:blur(min(11vw,100px));background:conic-gradient(from 90deg,#3cc4cc,#17949a 12%,#1fa6ac 24%,#4aa3c9 40%,#5fb0e8 50%,#17949a 64%,#8be6de 80%,#3cc4cc)}
+.orb .o2{width:min(60vw,470px);height:min(60vw,470px);--ph:-6deg;filter:blur(min(7vw,56px));opacity:.7;background:conic-gradient(from 90deg,#fff,#bfe6e8 15%,#6fcfd2 30%,#17949a 50%,#3a8fb0 62%,#0e7c82 80%,#b5f2ec)}
+.orb .o3{width:min(60vw,470px);height:min(60vw,470px);--ph:-8deg;mix-blend-mode:overlay;filter:blur(min(7vw,56px));background:conic-gradient(from 90deg,#a6efff,#5fb8e8 25%,#2c78a8 50%,#1481a8 75%,#00d9d2)}
+@keyframes orbspin{from{transform:rotate(var(--ph,0deg))}to{transform:rotate(calc(var(--ph,0deg) - 1turn))}}
+.herostage{position:relative;z-index:1;perspective:1200px}
+.heroimg{will-change:transform}
+#loader{position:fixed;inset:0;z-index:100;background:#f9fafa;display:grid;place-items:center;transition:opacity .7s ease .2s,visibility 0s linear .9s}
+#loader .orb{position:absolute;top:50%;transition:scale .9s cubic-bezier(.65,0,.35,1)}
+#loader .lglogo{position:relative;z-index:1;width:150px;color:#192640;opacity:0;animation:lgin .8s ease .15s forwards}
+@keyframes lgin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.ready #loader{opacity:0;visibility:hidden}
+html.ready #loader .orb{scale:.35}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#fff;padding:18px 0;direction:ltr}
+.ticker .track{display:flex;gap:44px;width:max-content;animation:tick 34s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#3a3d42;white-space:nowrap;direction:rtl}
+.ticker span i{width:8px;height:8px;border-radius:50%;background:#17949a;display:inline-block}
+@keyframes tick{to{transform:translateX(-50%)}}
+[data-r]{opacity:0;transform:translateY(3rem);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+[data-r].in{opacity:1;transform:none}
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+[data-split] .w>b{display:inline-block;font-weight:inherit;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms)}
+[data-split].in .w>b{transform:none}
+.sc,.card,.plan{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .2s}
+.sc:hover,a.card:hover{transform:translateY(-6px)}
+.askpill{position:fixed;bottom:18px;left:50%;translate:-50% 0;z-index:40;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(23,148,154,.35);color:#0d1f33;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(23,148,154,.55);white-space:nowrap}
+.askpill .dot{width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.d3{will-change:transform}
+.dark{background:#f9fafa}
+.softbg{background:linear-gradient(180deg,#f9fafa,#eef7f7)}
+@media(prefers-reduced-motion:reduce){[data-r],[data-split] .w>b{opacity:1!important;transform:none!important;transition:none}.orb span,.ticker .track{animation:none}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;inset-inline-start:-999px">انتقل إلى المحتوى</a>
+<div id="loader" aria-hidden="true"><div class="orb big"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div><svg class="lglogo" viewBox="0 0 714.7 520.2"><path fill="currentColor" d="M295,76.2c2.2,2.9,3.6,6.1,5,9.3c8.4,18.9,13.3,38.7,16.4,59.1c2.8,18.1,4.1,36.4,4.9,54.7 c1.4,33,0.6,65.9,0.8,98.9c0.1,12.4,0.6,24.7,3.6,36.8c4.4,17.4,15,28.5,32.8,31.9c10.8,2,21.4,0,31.8-3c19-5.4,36.4-14,53.1-24.4 c8.7-5.4,17.3-11,24.7-18.2c2.6-2.5,3.9-5.2,3.6-8.8c-1.3-13.1-10-22.1-24.5-17.4c-8.5,2.7-17,5.3-26,5.9 c-4.8,0.3-9.5,0.1-14.1-1.3c-11.1-3.4-17.9-12.8-18.1-24.8c-0.3-14.8,3.4-28.8,7.7-42.7c3.2-10.2,7.1-20,12.4-29.3 c3.5-6.2,7.6-12.1,14.3-15.5c10.3-5.2,20.1-3.1,29.6,2.1c14.5,7.9,23.6,20.6,29.8,35.5c6.8,16.1,9.8,33.2,9.1,50.6 c-0.9,21.9-6.3,42.9-15.8,62.7c-6.4,13.4-16,24.1-27.3,33.5c-19.2,15.9-40.4,28.3-64.4,35.4c-13.3,3.9-26.8,5.7-40.4,2.2 c-16-4.1-26.8-14-33-29.1c-5.9-14.2-7.8-29.1-8.3-44.3c-0.9-28.2-0.3-56.4-0.6-84.6c-0.3-28.4-1-56.8-5.3-84.9 c-2.9-18.9-7.6-37.2-15.5-54.6c-0.6-1.2-0.5-2.3,0-3.5c3.9-9.7,7.8-19.4,11.7-29.1C293.2,78,293.6,77,295,76.2z M452.7,251.5 c-2.7-3.7-4.8-7-7.2-10c-3.5-4.5-7.6-8.5-12.9-11c-6.4-3-12.1-2-17.3,2.8c-2.2,2.1-4.1,4.5-5.6,7.1c-2.4,4.2-2.1,6.4,1.1,10 c5.4,6,12.3,6.3,19.4,5C437.5,254.1,444.6,251.6,452.7,251.5z"/><path fill="currentColor" d="M624.7,394.4c-12.9-3.4-25.2-8.2-36.5-15.6c-3.2-2.1-6.1-4.6-8.3-7.7c-1-1.4-2.2-1.7-3.9-1.5 c-9.9,1.2-18.5,5.7-26.7,10.8c-12.5,7.7-22.7,18-32.6,28.8c-11.9,12.9-23.7,25.9-36.9,37.6c-18,16.1-39.1,25-62.9,28.1 c-24.5,3.2-49.2,4.3-73.8,5.5c-2.8,0.1-5.5,0.2-8.3,0.3c-1,0-2.1,0.2-2.9-1c0.3-2.5,2.4-2.7,4.1-3.1c5.3-1.4,10.7-2.5,16.1-3.9 c24-6.2,46.4-16.3,68.4-27.8c33.3-17.4,62.1-40.7,88.8-67c9.9-9.8,20-19.5,31.1-28c11.7-9,24.4-16,38.8-20c1.1-1.7,1.4-3.7,2-5.5 c5.9-16.9,14.5-32.1,27.4-44.7c3.4-3.4,7.4-5.9,12.1-7.3c9-2.7,16.5,0.3,22.8,6.6c7.9,8,12.5,17.9,15.3,28.6 c7,26.7,0.8,50.9-14.1,73.4c-3.9,5.9-9.2,10.6-15.5,13.9C627.5,394.7,626.1,394.6,624.7,394.4z M637,345.1 c-0.4-4.4-1.8-8.1-3.4-11.7c-3.3-7.2-7.5-13.7-14.8-17.4c-5.5-2.8-10.9-2.9-16,1.1c-4.1,3.2-6.9,7.4-9.3,12.4 C608.4,333.5,622.4,339.6,637,345.1z"/><path fill="currentColor" d="M39.8,452.3c-2.4-1.2-2.3-3.2-2.2-5.1c0.2-9.5,1.6-18.9,3.8-28.2c7.4-30.8,22.1-57.8,43.4-81.3 c25.8-28.4,57.3-47.3,94.4-57c2.4-0.6,4.7-1.3,7.4-2.1c0.6-7.2,2.1-14.3,4-21.4c4-14.7,9.1-29,18.3-41.4c8.1-11,18.1-13.8,30.8-8.7 c9.1,3.7,17,9.2,24.2,15.8c8.7,8,11.6,17.9,9.3,29.5c-2.5,12.9-6.5,25.3-12.9,36.9c-5.5,9.9-13.5,16.4-24.1,20 c-9.1,3.1-18.6,4.5-28.1,5.7c-19.5,2.4-39.1,4.4-57.9,10.4C111,337.7,80,360.6,59.5,396.7c-8.6,15.1-13.5,31.5-16.5,48.6 C42.5,447.7,42.5,450.6,39.8,452.3z M245.6,266.8c-7.4-7.1-14.5-14.1-24.2-17.2c-8.8-2.8-16.7,2.6-17.7,11.9 c-0.4,4.1,0.2,8.1,0.7,12.1C218.1,271.3,231.6,269,245.6,266.8z"/><path fill="#17949a" d="M384,129.2c8.1-10.4,16-20.6,24.6-30.7c9.8,8,19.3,15.7,28.5,23.9c7.8-9.6,15.2-19.5,23.9-28.8 c10,8.5,19.3,17.1,28.5,26.3c-8.3,10-16.4,19.8-25,29.3c-9.3-8.1-18.3-16-27.5-23.9c-7.7,9.5-15.4,19-23.3,28.7 C403.6,145.7,394,137.5,384,129.2z"/><path fill="currentColor" d="M469,17.8c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C466.3,18.2,467.5,17.4,469,17.8z"/><path fill="#17949a" d="M668.1,422.3c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C665.3,422.7,666.6,421.8,668.1,422.3z"/></svg></div>
+<header>
+ <div class="wrap hbar">
+  <a class="logo" href="#home" aria-label="مرقام — الرئيسية"><svg viewBox="0 0 714.7 520.2" role="img" aria-label="مرقام"><path fill="currentColor" d="M295,76.2c2.2,2.9,3.6,6.1,5,9.3c8.4,18.9,13.3,38.7,16.4,59.1c2.8,18.1,4.1,36.4,4.9,54.7 c1.4,33,0.6,65.9,0.8,98.9c0.1,12.4,0.6,24.7,3.6,36.8c4.4,17.4,15,28.5,32.8,31.9c10.8,2,21.4,0,31.8-3c19-5.4,36.4-14,53.1-24.4 c8.7-5.4,17.3-11,24.7-18.2c2.6-2.5,3.9-5.2,3.6-8.8c-1.3-13.1-10-22.1-24.5-17.4c-8.5,2.7-17,5.3-26,5.9 c-4.8,0.3-9.5,0.1-14.1-1.3c-11.1-3.4-17.9-12.8-18.1-24.8c-0.3-14.8,3.4-28.8,7.7-42.7c3.2-10.2,7.1-20,12.4-29.3 c3.5-6.2,7.6-12.1,14.3-15.5c10.3-5.2,20.1-3.1,29.6,2.1c14.5,7.9,23.6,20.6,29.8,35.5c6.8,16.1,9.8,33.2,9.1,50.6 c-0.9,21.9-6.3,42.9-15.8,62.7c-6.4,13.4-16,24.1-27.3,33.5c-19.2,15.9-40.4,28.3-64.4,35.4c-13.3,3.9-26.8,5.7-40.4,2.2 c-16-4.1-26.8-14-33-29.1c-5.9-14.2-7.8-29.1-8.3-44.3c-0.9-28.2-0.3-56.4-0.6-84.6c-0.3-28.4-1-56.8-5.3-84.9 c-2.9-18.9-7.6-37.2-15.5-54.6c-0.6-1.2-0.5-2.3,0-3.5c3.9-9.7,7.8-19.4,11.7-29.1C293.2,78,293.6,77,295,76.2z M452.7,251.5 c-2.7-3.7-4.8-7-7.2-10c-3.5-4.5-7.6-8.5-12.9-11c-6.4-3-12.1-2-17.3,2.8c-2.2,2.1-4.1,4.5-5.6,7.1c-2.4,4.2-2.1,6.4,1.1,10 c5.4,6,12.3,6.3,19.4,5C437.5,254.1,444.6,251.6,452.7,251.5z"/><path fill="currentColor" d="M624.7,394.4c-12.9-3.4-25.2-8.2-36.5-15.6c-3.2-2.1-6.1-4.6-8.3-7.7c-1-1.4-2.2-1.7-3.9-1.5 c-9.9,1.2-18.5,5.7-26.7,10.8c-12.5,7.7-22.7,18-32.6,28.8c-11.9,12.9-23.7,25.9-36.9,37.6c-18,16.1-39.1,25-62.9,28.1 c-24.5,3.2-49.2,4.3-73.8,5.5c-2.8,0.1-5.5,0.2-8.3,0.3c-1,0-2.1,0.2-2.9-1c0.3-2.5,2.4-2.7,4.1-3.1c5.3-1.4,10.7-2.5,16.1-3.9 c24-6.2,46.4-16.3,68.4-27.8c33.3-17.4,62.1-40.7,88.8-67c9.9-9.8,20-19.5,31.1-28c11.7-9,24.4-16,38.8-20c1.1-1.7,1.4-3.7,2-5.5 c5.9-16.9,14.5-32.1,27.4-44.7c3.4-3.4,7.4-5.9,12.1-7.3c9-2.7,16.5,0.3,22.8,6.6c7.9,8,12.5,17.9,15.3,28.6 c7,26.7,0.8,50.9-14.1,73.4c-3.9,5.9-9.2,10.6-15.5,13.9C627.5,394.7,626.1,394.6,624.7,394.4z M637,345.1 c-0.4-4.4-1.8-8.1-3.4-11.7c-3.3-7.2-7.5-13.7-14.8-17.4c-5.5-2.8-10.9-2.9-16,1.1c-4.1,3.2-6.9,7.4-9.3,12.4 C608.4,333.5,622.4,339.6,637,345.1z"/><path fill="currentColor" d="M39.8,452.3c-2.4-1.2-2.3-3.2-2.2-5.1c0.2-9.5,1.6-18.9,3.8-28.2c7.4-30.8,22.1-57.8,43.4-81.3 c25.8-28.4,57.3-47.3,94.4-57c2.4-0.6,4.7-1.3,7.4-2.1c0.6-7.2,2.1-14.3,4-21.4c4-14.7,9.1-29,18.3-41.4c8.1-11,18.1-13.8,30.8-8.7 c9.1,3.7,17,9.2,24.2,15.8c8.7,8,11.6,17.9,9.3,29.5c-2.5,12.9-6.5,25.3-12.9,36.9c-5.5,9.9-13.5,16.4-24.1,20 c-9.1,3.1-18.6,4.5-28.1,5.7c-19.5,2.4-39.1,4.4-57.9,10.4C111,337.7,80,360.6,59.5,396.7c-8.6,15.1-13.5,31.5-16.5,48.6 C42.5,447.7,42.5,450.6,39.8,452.3z M245.6,266.8c-7.4-7.1-14.5-14.1-24.2-17.2c-8.8-2.8-16.7,2.6-17.7,11.9 c-0.4,4.1,0.2,8.1,0.7,12.1C218.1,271.3,231.6,269,245.6,266.8z"/><path fill="#17949a" d="M384,129.2c8.1-10.4,16-20.6,24.6-30.7c9.8,8,19.3,15.7,28.5,23.9c7.8-9.6,15.2-19.5,23.9-28.8 c10,8.5,19.3,17.1,28.5,26.3c-8.3,10-16.4,19.8-25,29.3c-9.3-8.1-18.3-16-27.5-23.9c-7.7,9.5-15.4,19-23.3,28.7 C403.6,145.7,394,137.5,384,129.2z"/><path fill="currentColor" d="M469,17.8c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C466.3,18.2,467.5,17.4,469,17.8z"/><path fill="#17949a" d="M668.1,422.3c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C665.3,422.7,666.6,421.8,668.1,422.3z"/></svg></a>
+  <nav id="nav" aria-label="القائمة الرئيسية">
+   <a href="#home">الرئيسية</a>
+   <a href="#systems">الأنظمة</a>
+   <a href="#dev">التطوير البرمجي</a>
+   <a href="#pricing">الأسعار</a>
+   <a href="#faq">الأسئلة الشائعة</a>
+   <a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="hact">
+   <a class="btn btn-o login" href="#login">الدخول للأنظمة</a>
+   <a class="btn btn-p" href="#contact">اطلب عرضًا</a>
+   <button id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="view" data-view="home">
+ <div class="hero">
+  <div class="orb" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+  <div class="wrap" style="position:relative;z-index:1">
+   <p class="eyebrow">منظومة مرقام للأعمال في السعودية</p>
+   <h1 data-split>أعمالك، بترتيب أوضح. لمطعمك ومتجرك وعقارك.</h1>
+   <p class="lead mut" data-r>أنظمة لنقاط البيع ومحادثات واتساب وتحليلات المتاجر والولاء والعقار. ومع مرقام للتطوير، نبني موقعك وتطبيقك والنظام الذي يحتاجه عملك.</p>
+   <div class="btns" data-r><a class="btn btn-p" href="#systems">اكتشف أنظمتنا</a><a class="btn btn-w" href="#dev">اطلب موقعًا أو تطبيقًا</a></div>
+   <div class="ticks" data-r><span>أنظمة مترابطة في منظومة واحدة</span><span>ربط مع سلة وزد</span><span>دعم بالسعودي</span></div>
+  </div>
+  <div class="herostage"><img class="heroimg" data-par src="img/hero.webp" alt="أنظمة مرقام على الآيباد والجوال" fetchpriority="high"></div>
+ </div>
+ <div class="ticker" aria-label="أنظمة مرقام"><div class="track"></div></div>
+ <div class="band" style="padding-block:40px">
+  <div class="wrap"><p class="mut" style="text-align:center;margin-bottom:16px;font-weight:600">أنظمة مرقام تخدم</p>
+   <div class="aud"><div>المطاعم والمقاهي</div><div>المتاجر الإلكترونية</div><div>فرق خدمة العملاء</div><div>المكاتب العقارية</div></div></div>
+ </div>
+ <div class="band softbg">
+  <div class="wrap">
+   <p class="eyebrow">أنظمتنا</p><h2>لكل جانب من أعمالك، مرقام.</h2>
+   <p class="lead mut" style="max-width:640px">ابدأ بالنظام الذي تحتاجه. لكل خدمة نطاقها ومزاياها وشروطها الخاصة. اضغط على أي نظام لتفاصيله.</p>
+   <div class="sys" id="homeGrid" style="margin-top:28px"></div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap split">
+  <div><p class="eyebrow">مرقام محاسبي</p><h2>من أول طلب إلى آخر تقرير</h2><p class="lead mut">اجمع المبيعات والطلبات والمخزون وفريقك في مساحة عمل واضحة.</p><div class="btns"><a class="btn btn-p" href="#pos">تفاصيل مرقام محاسبي</a></div></div>
+  <div data-mock="pos"></div></div></div>
+ <div class="band dark"><div class="wrap split rev">
+  <div><p class="eyebrow">بيجر مرقام · جديد</p><h2>نادِ عميلك على جواله</h2><p class="lead mut">جوال عميلك هو البيجر: رمز QR على الفاتورة أو عند الكاونتر، ويرن جواله أول ما يجهز طلبه.</p><div class="btns"><a class="btn btn-p" href="#pager">تفاصيل البيجر</a></div></div>
+  <div data-mock="pager"></div></div></div>
+ <div class="band"><div class="wrap split">
+  <div><p class="eyebrow">مرقام بوت</p><h2>كل محادثة لها اهتمامها</h2><p class="lead mut">نظّم محادثات واتساب، ووزّعها على فريقك، وجهّز رسائلك وحملاتك.</p><div class="btns"><a class="btn btn-p" href="#bot">تفاصيل مرقام بوت</a></div></div>
+  <div data-mock="bot"></div></div></div>
+ <div class="band subbg"><div class="wrap split rev">
+  <div><p class="eyebrow">مرقام للتطوير</p><h2>منصات جاهزة لأعمالك. وبرمجة خاصة حين تحتاجها.</h2><p class="lead mut">مواقع وتطبيقات آيفون وأندرويد وأنظمة مخصصة، بنطاق وتسليم وتكلفة متفق عليها.</p><div class="btns"><a class="btn btn-p" href="#dev">اعرف أكثر</a></div></div>
+  <div data-mock="dev"></div></div></div>
+ <div data-block="offer"></div>
+</section>
+
+<!-- SYSTEMS -->
+<section class="view" data-view="systems">
+ <div class="dark band"><div class="wrap"><p class="crumb"><a href="#home">الرئيسية</a> / الأنظمة</p><h1>أنظمة مرقام</h1><p class="lead mut" style="max-width:640px">اختر مساحة عملك، وكل نظام يشتغل لحاله أو مع باقي المنظومة.</p></div></div>
+ <div class="band"><div class="wrap"><div class="sys" id="sysGrid"></div></div></div>
+ <div data-block="offer"></div>
+</section>
+
+<!-- PRODUCT (rendered) -->
+<section class="view" data-view="product" id="productView"></section>
+
+<!-- DEV -->
+<section class="view" data-view="dev">
+ <div class="dark band"><div class="wrap split">
+  <div><p class="crumb"><a href="#home">الرئيسية</a> / التطوير البرمجي</p><p class="eyebrow">مرقام للتطوير</p><h1>حل يناسب عملك</h1><p class="lead mut">إذا كان احتياجك أبعد من نظام جاهز، نصمم ونطوّر لك منتجًا خاصًا. نبدأ بفهم الفكرة ونحدد نطاقها، ثم نبنيها معك خطوة بخطوة.</p>
+   <div class="btns"><a class="btn btn-p" href="#contact" data-pick="مرقام للتطوير">ناقش احتياجك</a><a class="btn btn-o ext" href="https://dev.mirqam.sa/" target="_blank" rel="noopener" >dev.mirqam.sa</a></div></div>
+  <div data-mock="dev"></div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="grid">
+   <div class="card"><span class="num" style="color:var(--pri);font-size:13px">WEB</span><h3>مواقع لشركتك ومتجرك</h3><small>مواقع شركات وصفحات هبوط ومتاجر إلكترونية، بتصميم يعمل على الجوال والكمبيوتر.</small></div>
+   <div class="card"><span class="num" style="color:var(--pri);font-size:13px">MOBILE</span><h3>تطبيق لعملائك على الجوال</h3><small>تطبيقات للآيفون والأندرويد، من تصميم الشاشات إلى البرمجة والتكاملات وتجهيز متطلبات النشر في المتاجر.</small></div>
+   <div class="card"><span class="num" style="color:var(--pri);font-size:13px">SYSTEMS</span><h3>نظام على طريقة عملك</h3><small>لوحات تحكم، صلاحيات، قواعد بيانات وربط API وخدمات الدفع؛ وظائف نبنيها حسب احتياج مشروعك.</small></div>
+  </div>
+  <h2 style="margin-top:56px">كيف نشتغل</h2>
+  <ol class="steps"><li><span class="num">01</span>نفهم فكرتك</li><li><span class="num">02</span>نصمم التجربة</li><li><span class="num">03</span>نبني ونختبر</li><li><span class="num">04</span>نجهّز الإطلاق</li></ol>
+  <p class="mut" style="margin-top:18px">النطاق والتكلفة والمدة والدعم تُحدّد في عرض خاص بمشروعك.</p>
+ </div></div>
+ <div data-block="offer"></div>
+</section>
+
+<!-- PRICING -->
+<section class="view" data-view="pricing">
+ <div class="dark band"><div class="wrap" style="text-align:center"><p class="crumb"><a href="#home">الرئيسية</a> / الأسعار</p><h1>الأسعار</h1><p class="lead mut" style="max-width:620px;margin-inline:auto">لكل نظام باقاته وشروطه. اختر النظام وشوف تفاصيل أسعاره.</p></div></div>
+ <div class="band"><div class="wrap">
+  <h2>أسعار الأنظمة</h2>
+  <div class="grid" style="margin-top:24px">
+   <a class="card" href="#pager"><h3>بيجر مرقام</h3><small>اشتراك لكل فرع، والتفاصيل في صفحة الخدمة. الأساسية مشمولة في باقة Pro في مرقام محاسبي.</small><span class="go">التفاصيل ←</span></a>
+   <a class="card" href="#loyalty"><h3>مرقام ولاء</h3><small>لا توجد باقات منشورة لولاء حاليًا. تواصل معنا ونرتب لك العرض.</small><span class="go">التفاصيل ←</span></a>
+   <a class="card" href="#dev"><h3>مرقام للتطوير</h3><small>حسب عرض العمل لكل مشروع.</small><span class="go">التفاصيل ←</span></a>
+   <a class="card ext" href="https://mirqam.sa/pricing" target="_blank" rel="noopener"><h3>محاسبي وبوت وتسويق</h3><small>الأسعار الكاملة والمحدّثة على صفحة الأسعار الرسمية.</small><span class="go">mirqam.sa/pricing</span></a>
+  </div>
+ </div></div>
+ <div data-block="offer"></div>
+</section>
+
+<!-- FAQ -->
+<section class="view" data-view="faq">
+ <div class="dark band"><div class="wrap" style="text-align:center"><p class="crumb"><a href="#home">الرئيسية</a> / الأسئلة الشائعة</p><h1>أسئلة تهمك</h1><p class="lead mut">صورة أوضح قبل البداية.</p></div></div>
+ <div class="band"><div class="wrap"><div class="faq" id="faqList"></div>
+  <p style="text-align:center;margin-top:28px" class="mut">ما لقيت إجابتك؟ <a href="#contact" style="font-weight:700">تواصل معنا</a></p></div></div>
+</section>
+
+<!-- LOGIN -->
+<section class="view" data-view="login">
+ <div class="dark band"><div class="wrap"><p class="crumb"><a href="#home">الرئيسية</a> / الدخول للأنظمة</p><h1>الدخول للأنظمة</h1><p class="lead mut">لكل نظام حسابه ورابط دخوله. اختر نظامك.</p></div></div>
+ <div class="band"><div class="wrap"><div class="grid loginlist" id="loginGrid"></div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="contact">
+ <div class="dark band"><div class="wrap"><p class="crumb"><a href="#home">الرئيسية</a> / تواصل معنا</p><h1>اطلب عرضًا أو تواصل معنا</h1><p class="lead mut">قلّنا عن نشاطك والنظام اللي يهمك، ونساعدك تختار البداية المناسبة.</p></div></div>
+ <div class="band"><div class="wrap split" style="align-items:start">
+  <form id="cform" novalidate>
+   <label for="f-name"><span>الاسم <span class="req" aria-hidden="true">*</span></span><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+   <label for="f-phone"><span>رقم الجوال <span class="req" aria-hidden="true">*</span></span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:end" required><span class="err" id="e-phone"></span></label>
+   <label for="f-biz">نوع النشاط<select id="f-biz" name="biz"><option>مطعم أو مقهى</option><option>متجر إلكتروني</option><option>مكتب عقاري</option><option>خدمة عملاء</option><option>غير ذلك</option></select></label>
+   <label for="f-sys">النظام اللي يهمك<select id="f-sys" name="sys"></select></label>
+   <label for="f-msg">رسالتك<textarea id="f-msg" name="msg" placeholder="اكتب احتياجك باختصار"></textarea></label>
+   <button class="btn btn-p" type="submit">جهّز الطلب</button>
+   <div class="status" id="cstatus" role="status" aria-live="polite"></div>
+  </form>
+  <div class="card" style="gap:14px">
+   <h3>طرق التواصل</h3>
+   <div><small>البريد</small><br><a href="mailto:contact@mirqam.sa" style="font-weight:700">contact@mirqam.sa</a></div>
+   <div><small>الجوال وواتساب</small><br><a class="num" href="https://wa.me/966552090433" target="_blank" rel="noopener" style="font-weight:700">+966 55 209 0433</a></div>
+   <div><small>العنوان المسجل</small><br>مبنى 8145، شارع المصيف 54، حي المصيف، الرمز البريدي 39913، حفر الباطن</div>
+   <div><small>السجل التجاري</small><br><span class="num">7055011105</span> — شركة مرقام التجارية</div>
+  </div>
+ </div></div>
+</section>
+
+</main>
+
+<template id="offerTpl">
+ <div class="band offer"><div class="wrap" style="max-width:860px">
+  <p class="eyebrow">عرض الاشتراك السنوي</p>
+  <h2>سنة لك. وسنة إضافية علينا.</h2>
+  <p class="lead" style="color:#192640">على الاشتراك الأساسي السنوي في محاسبي وبوت وتسويق، حتى 15 يناير 2027 بتوقيت السعودية. الإضافات والتخصيص تُسعّر منفصلة.</p>
+  <div class="btns" style="justify-content:center"><a class="btn btn-p" href="#systems">اختر نظامك</a><a class="btn btn-w ext" href="https://mirqam.sa/services/annual-offer" target="_blank" rel="noopener">شروط العرض</a></div>
+ </div></div>
+</template>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div style="display:flex;flex-direction:column;gap:12px"><a class="logo" href="#home" aria-label="مرقام — الرئيسية"><svg viewBox="0 0 714.7 520.2" style="height:46px;width:auto" aria-hidden="true"><path fill="currentColor" d="M295,76.2c2.2,2.9,3.6,6.1,5,9.3c8.4,18.9,13.3,38.7,16.4,59.1c2.8,18.1,4.1,36.4,4.9,54.7 c1.4,33,0.6,65.9,0.8,98.9c0.1,12.4,0.6,24.7,3.6,36.8c4.4,17.4,15,28.5,32.8,31.9c10.8,2,21.4,0,31.8-3c19-5.4,36.4-14,53.1-24.4 c8.7-5.4,17.3-11,24.7-18.2c2.6-2.5,3.9-5.2,3.6-8.8c-1.3-13.1-10-22.1-24.5-17.4c-8.5,2.7-17,5.3-26,5.9 c-4.8,0.3-9.5,0.1-14.1-1.3c-11.1-3.4-17.9-12.8-18.1-24.8c-0.3-14.8,3.4-28.8,7.7-42.7c3.2-10.2,7.1-20,12.4-29.3 c3.5-6.2,7.6-12.1,14.3-15.5c10.3-5.2,20.1-3.1,29.6,2.1c14.5,7.9,23.6,20.6,29.8,35.5c6.8,16.1,9.8,33.2,9.1,50.6 c-0.9,21.9-6.3,42.9-15.8,62.7c-6.4,13.4-16,24.1-27.3,33.5c-19.2,15.9-40.4,28.3-64.4,35.4c-13.3,3.9-26.8,5.7-40.4,2.2 c-16-4.1-26.8-14-33-29.1c-5.9-14.2-7.8-29.1-8.3-44.3c-0.9-28.2-0.3-56.4-0.6-84.6c-0.3-28.4-1-56.8-5.3-84.9 c-2.9-18.9-7.6-37.2-15.5-54.6c-0.6-1.2-0.5-2.3,0-3.5c3.9-9.7,7.8-19.4,11.7-29.1C293.2,78,293.6,77,295,76.2z M452.7,251.5 c-2.7-3.7-4.8-7-7.2-10c-3.5-4.5-7.6-8.5-12.9-11c-6.4-3-12.1-2-17.3,2.8c-2.2,2.1-4.1,4.5-5.6,7.1c-2.4,4.2-2.1,6.4,1.1,10 c5.4,6,12.3,6.3,19.4,5C437.5,254.1,444.6,251.6,452.7,251.5z"/><path fill="currentColor" d="M624.7,394.4c-12.9-3.4-25.2-8.2-36.5-15.6c-3.2-2.1-6.1-4.6-8.3-7.7c-1-1.4-2.2-1.7-3.9-1.5 c-9.9,1.2-18.5,5.7-26.7,10.8c-12.5,7.7-22.7,18-32.6,28.8c-11.9,12.9-23.7,25.9-36.9,37.6c-18,16.1-39.1,25-62.9,28.1 c-24.5,3.2-49.2,4.3-73.8,5.5c-2.8,0.1-5.5,0.2-8.3,0.3c-1,0-2.1,0.2-2.9-1c0.3-2.5,2.4-2.7,4.1-3.1c5.3-1.4,10.7-2.5,16.1-3.9 c24-6.2,46.4-16.3,68.4-27.8c33.3-17.4,62.1-40.7,88.8-67c9.9-9.8,20-19.5,31.1-28c11.7-9,24.4-16,38.8-20c1.1-1.7,1.4-3.7,2-5.5 c5.9-16.9,14.5-32.1,27.4-44.7c3.4-3.4,7.4-5.9,12.1-7.3c9-2.7,16.5,0.3,22.8,6.6c7.9,8,12.5,17.9,15.3,28.6 c7,26.7,0.8,50.9-14.1,73.4c-3.9,5.9-9.2,10.6-15.5,13.9C627.5,394.7,626.1,394.6,624.7,394.4z M637,345.1 c-0.4-4.4-1.8-8.1-3.4-11.7c-3.3-7.2-7.5-13.7-14.8-17.4c-5.5-2.8-10.9-2.9-16,1.1c-4.1,3.2-6.9,7.4-9.3,12.4 C608.4,333.5,622.4,339.6,637,345.1z"/><path fill="currentColor" d="M39.8,452.3c-2.4-1.2-2.3-3.2-2.2-5.1c0.2-9.5,1.6-18.9,3.8-28.2c7.4-30.8,22.1-57.8,43.4-81.3 c25.8-28.4,57.3-47.3,94.4-57c2.4-0.6,4.7-1.3,7.4-2.1c0.6-7.2,2.1-14.3,4-21.4c4-14.7,9.1-29,18.3-41.4c8.1-11,18.1-13.8,30.8-8.7 c9.1,3.7,17,9.2,24.2,15.8c8.7,8,11.6,17.9,9.3,29.5c-2.5,12.9-6.5,25.3-12.9,36.9c-5.5,9.9-13.5,16.4-24.1,20 c-9.1,3.1-18.6,4.5-28.1,5.7c-19.5,2.4-39.1,4.4-57.9,10.4C111,337.7,80,360.6,59.5,396.7c-8.6,15.1-13.5,31.5-16.5,48.6 C42.5,447.7,42.5,450.6,39.8,452.3z M245.6,266.8c-7.4-7.1-14.5-14.1-24.2-17.2c-8.8-2.8-16.7,2.6-17.7,11.9 c-0.4,4.1,0.2,8.1,0.7,12.1C218.1,271.3,231.6,269,245.6,266.8z"/><path fill="#17949a" d="M384,129.2c8.1-10.4,16-20.6,24.6-30.7c9.8,8,19.3,15.7,28.5,23.9c7.8-9.6,15.2-19.5,23.9-28.8 c10,8.5,19.3,17.1,28.5,26.3c-8.3,10-16.4,19.8-25,29.3c-9.3-8.1-18.3-16-27.5-23.9c-7.7,9.5-15.4,19-23.3,28.7 C403.6,145.7,394,137.5,384,129.2z"/><path fill="currentColor" d="M469,17.8c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C466.3,18.2,467.5,17.4,469,17.8z"/><path fill="#17949a" d="M668.1,422.3c0.6,5.1-3.8,13.7-8.3,15.8c-13.7,6.1-27.4,12-41.2,17.9c-16.9,7.2-33.6,14.8-50.4,22.5 c-1.8,0.8-3.5,1.8-5.9,2.2c0.8-4.5,3-8.2,5.2-11.7c1.9-3,4.4-5.2,7.8-6.7c29.6-12.9,59.2-25.9,88.7-38.9 C665.3,422.7,666.6,421.8,668.1,422.3z"/></svg></a><p style="color:var(--ink);font-size:16px">أنظمة لأعمالك. رؤية أوضح ليومك.</p><a href="mailto:contact@mirqam.sa" style="color:var(--pri)">contact@mirqam.sa</a><a class="num" href="https://wa.me/966552090433" target="_blank" rel="noopener" style="color:var(--pri);align-self:flex-start">+966 55 209 0433</a></div>
+   <div><h4>الأنظمة</h4><nav aria-label="الأنظمة" id="footSys"></nav></div>
+   <div><h4>مرقام</h4><nav aria-label="روابط"><a href="#systems">كل الأنظمة</a><a href="#dev">التطوير البرمجي</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة الشائعة</a><a href="#login">الدخول للأنظمة</a><a href="#contact">تواصل معنا</a></nav></div>
+   <div><h4>قانوني</h4><nav aria-label="قانوني"><a class="ext" href="https://mirqam.sa/legal/privacy-policy" target="_blank" rel="noopener">سياسة الخصوصية</a><a class="ext" href="https://mirqam.sa/legal/terms-of-service" target="_blank" rel="noopener">شروط الخدمة</a><a class="ext" href="https://mirqam.sa/legal/consumer-protection" target="_blank" rel="noopener">حماية المستهلك</a><a class="ext" href="https://mirqam.sa/legal/accessibility" target="_blank" rel="noopener">إمكانية الوصول</a><a class="ext" href="https://mirqam.sa/legal/cookie-policy" target="_blank" rel="noopener">ملفات الارتباط</a></nav></div>
+  </div>
+  <div class="legal"><span>© 2026 شركة مرقام التجارية · س.ت <span class="num">7055011105</span> · حفر الباطن</span><span>صُنع في السعودية</span></div>
+ </div>
+</footer>
+<a class="askpill" href="https://wa.me/966552090433" target="_blank" rel="noopener"><span class="dot"></span>اسأل مرقام على واتساب</a>
+
+<script>
+{
+const ic={
+pos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+pager:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+bot:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+marketing:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+loyalty:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+aqar:'<path d="M4 21V5l8-3v19M12 9h8v12M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/>',
+driver:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+dev:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+themes:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+
+const P={
+pos:{name:'مرقام محاسبي',tag:'تشغيل مطعمك',title:'من أول طلب إلى آخر تقرير',short:'نقاط البيع والمخزون والفروع',
+ desc:'اجمع المبيعات والطلبات والمخزون وفريقك في مساحة عمل واضحة، من الكاشير إلى لوحة التحكم.',
+ feats:[['المبيعات ونقاط البيع','كاشير للطلبات والفواتير، وكل عملية بيع تنعكس على تقاريرك.'],['المخزون والمنتجات','منتجاتك وكمياتها في مكان واحد، تتابعها مع كل طلب.'],['الفروع والتقارير','فروعك وتقاريرها من لوحة وحدة.']],
+ site:'https://pos.mirqam.sa/',login:'https://pos.mirqam.sa/login',blog:'https://pos.mirqam.sa/blog/index.html',mock:'pos',rel:['pager','loyalty','bot']},
+pager:{name:'بيجر مرقام',isNew:1,tag:'نادِ عميلك على جواله',title:'جوال عميلك هو البيجر',short:'بيجر بدون أجهزة',
+ desc:'رمز QR على الفاتورة أو عند الكاونتر، ويرن جوال عميلك أول ما يجهز طلبه. يشتغل مع محاسبي أو لحاله.',
+ feats:[['رمز QR لكل طلب وللكاونتر','العميل يمسح الرمز وينتظر طلبه براحته.'],['صفحة انتظار بصوت وإشعار','أول ما يجهز الطلب يوصله تنبيه بصوت على جواله.'],['شاشة نداء وتقارير','شاشة للطلبات الجاهزة، وتقارير عن أوقات التجهيز.']],
+ site:'https://mirqam.sa/services/restaurant-pager',login:'https://loyalty.mirqam.sa/register?product=pager',loginLabel:'ابدأ التجربة المجانية',mock:'pager',rel:['pos','loyalty']},
+bot:{name:'مرقام بوت',tag:'تواصل أقرب',title:'كل محادثة لها اهتمامها',short:'محادثات واتساب لفريقك',
+ desc:'نظّم محادثات واتساب، ووزّعها على فريقك، وجهّز رسائلك وحملاتك. وعرّف عميلك بحالة طلبه برسائل قابلة للتعديل.',
+ feats:[['صندوق وارد للفريق','كل المحادثات في مكان واحد، موزّعة على فريقك.'],['الرسائل والأتمتة','ردود جاهزة ورسائل تلقائية لحالات الطلب.'],['الحملات ومتابعة العملاء','جهّز حملاتك وتابع عملاءك من نفس المكان.']],
+ site:'https://bot.mirqam.sa/',login:'https://bot.mirqam.sa/auth?login=owner&method=email',blog:'https://bot.mirqam.sa/blog/index.html',extra:['إشعارات الطلبات عبر واتساب','https://mirqam.sa/services/whatsapp-notifications'],mock:'bot',rel:['pos','marketing']},
+marketing:{name:'مرقام تسويق',tag:'قرارات أوضح',title:'كل متاجرك، رؤية واحدة',short:'تحليلات متاجر سلة وزد',
+ desc:'تابع المبيعات ومصادر الطلبات وعملاءك ومنتجاتك عبر متاجرك في سلة وزد.',
+ feats:[['متاجر سلة وزد','اربط متاجرك وشوفها في لوحة واحدة.'],['تحليلات المبيعات والعملاء','من يشتري، وش يشتري، وكم.'],['مصادر الطلبات والأداء','اعرف من وين تجيك الطلبات.']],
+ site:'https://marketing.mirqam.sa/',login:'https://marketing.mirqam.sa/app',blog:'https://marketing.mirqam.sa/blog/index.html',mock:'marketing',rel:['bot','loyalty']},
+loyalty:{name:'مرقام ولاء',tag:'عملاء يعودون',title:'خلّ عميلك يرجع لك',short:'نقاط وأختام ومكافآت',
+ desc:'نظّم نقاط وأختام ومكافآت عملائك، وصمّم قواعد برنامج الولاء وهوية بطاقته بحسب نشاطك.',
+ feats:[['نقاط وأختام الولاء','اختر النظام اللي يناسب نشاطك.'],['المكافآت وبطاقات الهدايا','كافئ عملاءك وخلهم يرجعون.'],['هوية البطاقة وقواعد البرنامج','بطاقة بشعارك وألوانك وقواعدك.']],
+ site:'https://loyalty.mirqam.sa/',login:'https://loyalty.mirqam.sa/login',blog:'https://loyalty.mirqam.sa/blog/index.html',mock:'loyalty',rel:['pos','pager']},
+aqar:{name:'مرقام عقار',tag:'كل عقار بسجلّه',title:'عقاراتك وعملاؤك في مساحة واحدة',short:'العقارات والصفقات والتحصيل',
+ desc:'اجمع عقاراتك وعملاءك وسوماتك في مساحة واحدة. تابع الصفقات والسعي والتحصيل، ونظّم فريقك وفروعك بصلاحيات واضحة.',
+ feats:[['العقارات والعملاء والسومات','سجل واضح لكل عقار.'],['الصفقات والسعي والتحصيل','تابع كل صفقة لين تتحصّل.'],['الفريق والفروع والصلاحيات','كل موظف يشوف اللي يخصه.']],
+ site:'https://aqar.mirqam.sa/',login:'https://aqar.mirqam.sa/#login',blog:'https://aqar.mirqam.sa/blog/index.html',mock:'aqar',rel:['bot']},
+driver:{name:'مرقام درايفر',tag:'كل طلب في طريقه',title:'نظّم توصيل متجرك',short:'التوصيل والمناديب',
+ desc:'نظّم توصيل المتجر والمناديب والشركات اللوجستية في حفر الباطن، من عرض السعر والإسناد إلى إثبات التسليم. التفعيل بعد مراجعة الحساب.',
+ feats:[['التسعير قبل التأكيد','تعرف التكلفة قبل ما تأكد الطلب.'],['الإسناد بحسب التوفر','الطلب يروح للمندوب المتاح.'],['المتابعة وإثبات التسليم','تتابع الطلب لين يوصل.']],
+ site:'https://driver.mirqam.sa/',login:'https://driver.mirqam.sa/merchant',blog:'https://driver.mirqam.sa/blog/',mock:'driver',rel:['pos','bot']}
+};
+const order=['pos','pager','bot','marketing','loyalty','aqar','driver'];
+
+const M={pos:`<img class="d3 tab" src="img/pos.webp" alt="مرقام محاسبي على آيباد" loading="lazy">`,pager:`<img class="d3 ph" src="img/pager.webp" alt="بيجر مرقام على الجوال" loading="lazy">`,bot:`<img class="d3 ph" src="img/bot.webp" alt="مرقام بوت على الجوال" loading="lazy">`,loyalty:`<img class="d3 ph" src="img/loyalty.webp" alt="مرقام ولاء على الجوال" loading="lazy">`,marketing:`<img class="d3 tab" src="img/marketing.webp" alt="مرقام تسويق على آيباد" loading="lazy">`,aqar:`<img class="d3 tab" src="img/aqar.webp" alt="مرقام عقار على آيباد" loading="lazy">`,driver:`<img class="d3 ph" src="img/driver.webp" alt="مرقام درايفر على الجوال" loading="lazy">`,dev:`<img class="d3 ph" src="img/dev.webp" alt="مرقام للتطوير على الجوال" loading="lazy">`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>u.replace(/^https:\/\//,'').replace(/\/$/,'');
+
+const sysCard=k=>{const p=P[k];return `<a class="sc" href="#${k}"><span class="ic">${svg(k)}</span>${p.isNew?'<span class="new">جديد</span>':''}<h3>${p.name}</h3><small>${p.short}</small></a>`};
+const devCard=`<a class="sc" href="#dev"><span class="ic">${svg('dev')}</span><h3>مرقام للتطوير</h3><small>مواقع وتطبيقات وأنظمة</small></a>`;
+document.getElementById('homeGrid').innerHTML=order.map(sysCard).join('')+devCard;
+document.getElementById('sysGrid').innerHTML=order.map(k=>{const p=P[k];return `<a class="sc" href="#${k}"><span class="ic">${svg(k)}</span>${p.isNew?'<span class="new">جديد</span>':''}<span class="tg">${p.tag}</span><h3>${p.name}</h3><small>${p.desc}</small></a>`}).join('')+devCard;
+document.getElementById('footSys').innerHTML=order.map(k=>`<a href="#${k}">${P[k].name}</a>`).join('');
+document.getElementById('loginGrid').innerHTML=order.map(k=>{const p=P[k];return `<a class="card ext" href="${esc(p.login)}" target="_blank" rel="noopener"><span class="ic">${svg(k)}</span><div><h3>${p.name}</h3><small class="num">${esc(host(p.site))}</small></div><span class="go">${p.loginLabel||'تسجيل الدخول'}</span></a>`}).join('');
+const sel=document.getElementById('f-sys');
+sel.innerHTML=['لم أحدد بعد',...order.map(k=>P[k].name),'مرقام للتطوير'].map(n=>`<option>${n}</option>`).join('');
+document.querySelectorAll('[data-mock]').forEach(el=>el.innerHTML=M[el.dataset.mock]);
+const offer=document.getElementById('offerTpl').innerHTML;
+document.querySelectorAll('[data-block=offer]').forEach(el=>el.innerHTML=offer);
+
+const FAQ=[
+['هل تطورون مواقع وتطبيقات حسب الطلب؟','نعم. مرقام للتطوير يقدم مواقع الويب وتطبيقات الآيفون والأندرويد والأنظمة المخصصة. نحدد نطاق المشروع والتكلفة والمدة في عرض مستقل عن اشتراكات المنصات.'],
+['هل الأنظمة باشتراك واحد؟','لكل منصة شروطها ونطاقها. لا توجد باقات منشورة لولاء حاليًا، وتطوير المواقع والتطبيقات حسب عرض العمل. وبيجر مرقام اشتراكه لكل فرع والتفاصيل في صفحة الخدمة، والأساسية مشمولة في باقة Pro في مرقام محاسبي ويشغّلها المالك بنفسه من لوحة محاسبي.'],
+['وين أدخل حساب مرقام محاسبي؟','تدخل على pos.mirqam.sa بنفس بيانات حسابك الحالي، أو من صفحة «الدخول للأنظمة» هنا.'],
+['مرقام تسويق يناسب أكثر من متجر؟','نعم، يجمع تقارير متاجرك المشتركة في سلة وزد في لوحة واحدة. الاشتراك والتفويض يكونان لكل متجر بشكل مستقل.'],
+['وش هو عرض الاشتراك السنوي؟','سنة إضافية مجانًا على الاشتراك الأساسي السنوي في محاسبي وبوت وتسويق، حتى 15 يناير 2027 بتوقيت السعودية. الإضافات والتخصيص تُسعّر منفصلة.']];
+document.getElementById('faqList').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+function renderProduct(k){const p=P[k];
+ const feats=p.feats.map(f=>`<div class="card"><span class="ic">${svg(k)}</span><h3>${f[0]}</h3><small>${f[1]}</small></div>`).join('');
+ const rel=p.rel.map(sysCard).join('');
+ const links=[[p.site,'استكشف المنصة'],p.blog?[p.blog,'المدونة وأدلة الاستخدام']:null,p.extra?[p.extra[1],p.extra[0]]:null].filter(Boolean);
+ document.getElementById('productView').innerHTML=`
+ <div class="dark band"><div class="wrap split">
+  <div><p class="crumb"><a href="#home">الرئيسية</a> / <a href="#systems">الأنظمة</a> / ${p.name}</p>
+   <p class="eyebrow">${p.name} · ${p.tag}</p><h1>${p.title}</h1><p class="lead mut">${p.desc}</p>
+   <div class="btns"><a class="btn btn-p" href="#contact" data-pick="${p.name}">اطلب عرضًا</a><a class="btn btn-o ext" href="${esc(p.login)}" target="_blank" rel="noopener" >${p.loginLabel||'لديك حساب؟ سجّل الدخول'}</a></div></div>
+  <div>${M[p.mock]}</div></div></div>
+ <div class="band"><div class="wrap"><p class="eyebrow">المزايا</p><h2>وش يسوي ${p.name}؟</h2><div class="grid" style="margin-top:24px">${feats}</div>
+  <div class="chips" style="margin-top:24px">${links.map(l=>`<a class="chip ext" href="${esc(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`).join('')}</div></div></div>
+ ${p.pricing?`<div class="band subbg"><div class="wrap split"><div><h2>باقات تبدأ من <span class="num">99</span> ريال شهريًا</h2><p class="lead mut">كل المزايا في كل الباقات، والفرق في عدد الرسائل.</p></div><div><a class="btn btn-p" href="#pricing">شوف الباقات</a></div></div></div>`:''}
+ <div class="band softbg"><div class="wrap"><h2>يشتغل مع</h2><div class="sys related" style="margin-top:20px">${rel}</div></div></div>
+ ${offer}`;
+}
+
+/* router */
+const views=[...document.querySelectorAll('.view')];
+const navA=[...document.querySelectorAll('#nav a')];
+const titles={home:'مرقام — أنظمة لأعمالك',systems:'أنظمة مرقام',dev:'مرقام للتطوير',pricing:'الأسعار — مرقام',faq:'الأسئلة الشائعة — مرقام',login:'الدخول للأنظمة — مرقام',contact:'تواصل معنا — مرقام'};
+function route(){
+ let h=(location.hash||'#home').slice(1);
+ let v=h;
+ if(P[h]){renderProduct(h);v='product';}
+ else if(!views.some(x=>x.dataset.view===h)){
+  const t=document.getElementById(h);
+  if(t){t.scrollIntoView();return;}
+  h='home';v='home';}
+ views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+ const navKey=P[h]?'systems':h;
+ navA.forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=P[h]?P[h].name+' — مرقام':(titles[h]||titles.home);
+ window.scrollTo(0,0);
+ nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){sel.value=a.dataset.pick;}});
+route();
+
+
+/* contact form */
+const f=document.getElementById('cform'),fe=f.elements,st=document.getElementById('cstatus');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const name=fe.name.value.trim(),phone=fe.phone.value.replace(/\s/g,'');
+ let ok=true;
+ document.getElementById('e-name').textContent=name?'':'اكتب اسمك';if(!name)ok=false;
+ const pv=/^(05\d{8}|\+9665\d{8}|9665\d{8})$/.test(phone);
+ document.getElementById('e-phone').textContent=pv?'':'اكتب رقم جوال سعودي صحيح، مثل 0551234567';if(!pv)ok=false;
+ if(!ok){(name?fe.phone:fe.name).focus();return;}
+ const msg=`السلام عليكم، أنا ${name}\nالجوال: ${phone}\nالنشاط: ${fe.biz.value}\nالنظام: ${fe.sys.value}\n${fe.msg.value.trim()}`;
+ const wa='https://wa.me/966552090433?text='+encodeURIComponent(msg);
+ const ml='mailto:contact@mirqam.sa?subject='+encodeURIComponent('طلب عرض — '+fe.sys.value)+'&body='+encodeURIComponent(msg);
+ st.innerHTML=`<b>طلبك جاهز، باقي تضغط إرسال.</b><p class="mut" style="margin:6px 0 12px">اختر الطريقة اللي تناسبك، وتنفتح الرسالة جاهزة.</p><div class="btns" style="margin:0"><a class="btn btn-p" href="${esc(wa)}" target="_blank" rel="noopener">أرسل عبر واتساب</a><a class="btn btn-o" href="${esc(ml)}">أرسل بالإيميل</a></div><p class="mut" style="font-size:14px;margin-top:10px">أو راسلنا مباشرة: contact@mirqam.sa · ‎+966 55 209 0433</p>`;
+ st.classList.add('on');st.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ticker */
+const names=['مرقام محاسبي','بيجر مرقام','مرقام بوت','مرقام تسويق','مرقام ولاء','مرقام عقار','مرقام درايفر','مرقام للتطوير','فوترة إلكترونية (زاتكا)','ربط مع سلة وزد'];
+const tr=document.querySelector('.ticker .track');
+if(tr){const one=names.map(n=>`<span><i></i>${n}</span>`).join('');tr.innerHTML=one+one;}
+/* split words */
+function split(el){if(el.dataset.done)return;el.dataset.done=1;let i=0;
+ el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w"><b style="--i:${i++}">${w}</b></span>`).join(' ');}
+/* reveal targets */
+const SEL='.view .band h2,.view .band .lead,.view .band .btns,.view .band .eyebrow,.split>*,.sys>*,.grid>*,.faq>details,.plans>*,.steps>li,.aud>div,.chips,form>*,.loginlist>*';
+let io;
+function arm(root=document){
+ root.querySelectorAll('.view h1').forEach(h=>{if(!h.hasAttribute('data-split'))h.setAttribute('data-split','');split(h)});
+ const groups=new Map();
+ root.querySelectorAll(SEL).forEach(el=>{if(el.closest('#loader'))return;if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');
+  const p=el.parentElement;const n=groups.get(p)||0;el.style.setProperty('--i',Math.min(n,8));groups.set(p,n+1);});
+ if(R||!('IntersectionObserver' in window)){root.querySelectorAll('[data-r],[data-split]').forEach(e=>e.classList.add('in'));return;}
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ root.querySelectorAll('[data-r]:not(.in),[data-split]:not(.in)').forEach(e=>io.observe(e));
+}
+/* lenis + gsap */
+let lenis=null;
+if(!R&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});
+ if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);}}
+function para(){
+ if(R||!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
+ ScrollTrigger.getAll().forEach(t=>t.kill());
+ const hi=document.querySelector('.view.on .heroimg');
+ if(hi)gsap.fromTo(hi,{rotateX:18,scale:.92,y:40},{rotateX:0,scale:1,y:0,ease:'none',scrollTrigger:{trigger:hi,start:'top 95%',end:'top 25%',scrub:true}});
+ const orb=document.querySelector('.view.on .hero .orb');
+ if(orb)gsap.to(orb,{yPercent:0,y:220,scale:1.25,ease:'none',scrollTrigger:{trigger:'.view.on .hero',start:'top top',end:'bottom top',scrub:true}});
+ document.querySelectorAll('.view.on .d3').forEach(im=>{
+  gsap.fromTo(im,{y:70,rotate:-2},{y:-50,rotate:1.5,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'bottom top',scrub:true}});});
+ ScrollTrigger.refresh();
+}
+function onView(){arm(document.querySelector('.view.on')||document);if(lenis)lenis.scrollTo(0,{immediate:true});setTimeout(para,60);}
+window.addEventListener('hashchange',()=>setTimeout(onView,0));
+/* intro */
+const go=()=>{document.documentElement.classList.add('ready');setTimeout(onView,250);};
+if(R)go();else window.addEventListener('load',()=>setTimeout(go,900));
+setTimeout(()=>{if(!document.documentElement.classList.contains('ready'))go()},3500);
+arm();
+}
+</script>
+</body>
+</html>
