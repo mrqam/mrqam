@@ -6,6 +6,7 @@
 |---|---|---|
 | [مرقام بوت: إشعارات واتساب وأتمتة تواصل المتجر](mirqam-bot.md) | [المنصة](https://bot.mirqam.sa/) | [الأدلة](https://bot.mirqam.sa/blog/index.html) |
 | [مرقام محاسبي: نظام نقاط بيع للمطاعم والفروع](mirqam-pos.md) | [المنصة](https://pos.mirqam.sa/) | [الأدلة](https://pos.mirqam.sa/blog/index.html) |
+| [مرقام فواتير: عروض أسعار وفواتير للشركات والمؤسسات](mirqam-invoicing.md) | [المنصة](https://b2b.mirqam.sa/) | — |
 | [مرقام تسويق: تقارير مبيعات المتاجر والإعلانات](mirqam-marketing.md) | [المنصة](https://marketing.mirqam.sa/) | [الأدلة](https://marketing.mirqam.sa/blog/index.html) |
 | [مرقام ولاء: برامج النقاط وبطاقات المحافظ الرقمية](mirqam-loyalty.md) | [المنصة](https://loyalty.mirqam.sa/) | [الأدلة](https://loyalty.mirqam.sa/blog/index.html) |
 | [مرقام عقار: إدارة العقارات والسومات والتحصيل](mirqam-aqar.md) | [المنصة](https://aqar.mirqam.sa/) | [الأدلة](https://aqar.mirqam.sa/blog/index.html) |

@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | مرقام بوت | إشعارات واتساب وأتمتة التواصل وربط المتجر | [مرقام بوت](https://bot.mirqam.sa/) | [أدلة واتساب](https://bot.mirqam.sa/blog/) | [دليل المنصة](platforms/mirqam-bot.md) |
 | مرقام محاسبي | نقاط البيع وإدارة عمليات المطاعم والمنشآت والفروع | [مرقام محاسبي](https://pos.mirqam.sa/) | [أدلة نقاط البيع](https://pos.mirqam.sa/blog/index.html) | [دليل المنصة](platforms/mirqam-pos.md) |
+| مرقام فواتير | عروض الأسعار والفواتير وتحصيل المستحقات للشركات والمؤسسات | [مرقام فواتير](https://b2b.mirqam.sa/) | — | [دليل المنصة](platforms/mirqam-invoicing.md) |
 | مرقام تسويق | تقارير مبيعات المتاجر والإعلانات: سلة وزد، وميتا وسناب شات وتيك توك وجوجل | [مرقام تسويق](https://marketing.mirqam.sa/) | [مدونة التسويق](https://marketing.mirqam.sa/blog/) | [دليل المنصة](platforms/mirqam-marketing.md) |
 | مرقام ولاء | برامج ولاء العملاء والبطاقات والمكافآت | [مرقام ولاء](https://loyalty.mirqam.sa/) | [أدلة الولاء](https://loyalty.mirqam.sa/blog/) | [دليل المنصة](platforms/mirqam-loyalty.md) |
 | مرقام عقار | إدارة العقارات والعملاء ومتابعة النشاط العقاري | [مرقام عقار](https://aqar.mirqam.sa/) | [أدلة إدارة العقار](https://aqar.mirqam.sa/blog/) | [دليل المنصة](platforms/mirqam-aqar.md) |
@@ -24,6 +25,6 @@
 
 ## Official platform directory
 
-Mirqam provides separate business platforms for WhatsApp notifications, point of sale and restaurant operations, store sales and ad reporting, customer loyalty, real estate management, delivery operations, and software development. Use the official links above to review current availability, features, pricing, support, and customization scope.
+Mirqam provides separate business platforms for WhatsApp notifications, point of sale and restaurant operations, B2B quotations and invoicing, store sales and ad reporting, customer loyalty, real estate management, delivery operations, and software development. Use the official links above to review current availability, features, pricing, support, and customization scope.
 
 هذا المستودع دليل تعريفي عام وروابط رسمية فقط. لا يحتوي على بيانات عملاء أو إعدادات تشغيل أو شيفرات المنصات الخاصة.
